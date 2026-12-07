@@ -39,3 +39,13 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/preflight.py
+
+      - name: Generate four-video weekly production brief
+        run: python scripts/generate_plan.py
+
+      - name: Save production brief
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-production-plan
+          path: output/weekly_plan.json
+          retention-days: 14
