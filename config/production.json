@@ -1,10 +1,37 @@
 {
-  "channel_name": "Kids Learning & Rhymes",
+  "channel_name": "Kids Fun & Learning",
   "language": "English",
   "videos_per_week": 4,
-  "duration_seconds": { "min": 180, "max": 300 },
+  "duration_seconds": {
+    "min": 180,
+    "max": 300
+  },
   "aspect_ratio": "16:9",
   "target_resolution": "1920x1080",
-  "schedule_utc": ["0 2 * * 1", "0 2 * * 2", "0 2 * * 4", "0 2 * * 6"],
-  "content_pillars": ["nursery rhymes", "ABC and phonics", "numbers and colors", "animals and nature", "kindness and everyday learning"]
+  "schedule_utc": [
+    "0 2 * * 1",
+    "0 2 * * 2",
+    "0 2 * * 4",
+    "0 2 * * 6"
+  ],
+  "weekly_mix": {
+    "realistic_baby_moments": 2,
+    "original_3d_cartoon_rhymes": 2
+  },
+  "content_pillars": [
+    "funny baby moments using licensed/consented footage",
+    "original 3D nursery rhymes",
+    "ABC and phonics songs",
+    "numbers, colors and animals",
+    "kindness and everyday learning"
+  ],
+  "production_policy": {
+    "free_first": true,
+    "no_paid_api_calls": true,
+    "no_unlicensed_child_footage": true,
+    "no_copied_characters_or_songs": true,
+    "require_human_quality_review_before_upload": true,
+    "enable_video_generation": false,
+    "enable_youtube_upload": false
+  }
 }
