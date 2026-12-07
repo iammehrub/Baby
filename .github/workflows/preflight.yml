@@ -1,6 +1,8 @@
 name: Kids Video Pipeline - Preflight
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     # 08:00 Bangladesh time (UTC+6), Monday, Tuesday, Thursday, Saturday.
