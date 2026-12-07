@@ -1,0 +1,20 @@
+{
+  "project_name": "Kids YouTube Automation",
+  "target_videos_per_week": 4,
+  "target_duration_seconds": {
+    "minimum": 180,
+    "maximum": 300
+  },
+  "timezone": "Asia/Dhaka",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "format": "mp4",
+    "codec": "h264"
+  },
+  "production_mode": "preflight_only",
+  "enable_video_generation": false,
+  "enable_youtube_upload": false,
+  "free_first": true
+}
