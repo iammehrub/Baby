@@ -1,63 +1,63 @@
 # Kids YouTube Automation
 
-A free-first, cloud-based workflow for planning and assembling original, child-safe 3–5 minute videos. Target: four videos per week. This repository starts with a safe preflight and production scaffold; it does **not** claim that free GPU inference or fully automated 4-video production is guaranteed.
+A free-first production project for an English-language kids channel with two formats:
+1. Realistic, family-safe baby moments.
+2. Original 3D animated nursery rhymes and educational songs.
 
-## Current phase: foundation
+Target: four 3–5 minute videos per week, split evenly between the two formats.
 
-- GitHub Actions runs a preflight check on demand and on the planned weekly cadence.
-- No paid APIs, GPU endpoints, or subscriptions are called automatically.
-- Secrets are checked by name only; values are never printed.
-- Video generation/upload stays disabled until the required providers are tested and the owner adds credentials.
+## Current implementation status
 
-## Planned pipeline
+The GitHub Actions workflow currently checks configuration and creates a weekly production brief. It does **not** yet render MP4 videos, generate 3D animation, provide narration/music, or upload to YouTube. No successful render should be inferred from a successful planning run.
 
-1. Plan original scripts, lyrics, and storyboard.
-2. Create/reuse consistent character and background assets.
-3. Try Wan 2.2 through a genuinely free hosted demo/endpoint when available.
-4. Assemble scenes, narration, music, captions, and transitions with FFmpeg.
-5. Run duration, format, audio, and child-safety checks.
-6. Upload through YouTube OAuth only after a successful manual pilot.
+## Creative direction
 
-## Free-first tool policy
+See [docs/creative_direction.md](docs/creative_direction.md) for the format rules, visual direction, rights requirements and weekly mix.
 
-- FFmpeg: free, open-source assembly.
-- GitHub Actions: cloud orchestration within account quotas.
-- Hugging Face: model discovery and limited community demos; free GPU capacity is not guaranteed.
-- Google AI Studio/Gemini: optional script-planning API; free-tier limits and terms can change.
-- YouTube Audio Library: music/SFX subject to each asset's attribution/licence terms.
-- Pixabay: optional assets; check the licence for every downloaded item.
+## Planned production pipeline
 
-**Important:** Suno's free plan is not suitable for commercial-use uploads. Do not use its free-tier output in monetized videos unless the applicable licence explicitly permits it. No third-party asset should be used without checking its licence.
+1. Write original episode scripts, lyrics and storyboards.
+2. For baby-moment compilations, source only licensed or parent/guardian-consented footage.
+3. For 3D rhymes, create original consistent characters, environments and animated scenes.
+4. Add original narration/music or assets whose licences explicitly permit the intended YouTube use.
+5. Assemble and validate 1080p MP4s with FFmpeg.
+6. Run visual, audio, rights and child-safety review.
+7. Upload through YouTube OAuth only after a human approves the pilot.
 
-## GitHub Actions secrets
+## Free-first policy
 
-Add these only when ready, under **Settings → Secrets and variables → Actions**:
+- FFmpeg: free, open-source video assembly.
+- GitHub Actions: orchestration within account quotas; not a free GPU render farm.
+- Hosted AI video/3D inference: availability and free quotas vary; do not assume unlimited free generation.
+- Stock footage/music: verify each asset's licence and attribution requirements before use.
+- Do not use unlicensed baby footage, copyrighted characters, copied songs or unlicensed music.
+- No paid API calls are configured or made automatically.
 
-| Secret | Required now? | Purpose |
-|---|---:|---|
-| `GEMINI_API_KEY` | No | Optional script/storyboard assistance |
-| `HF_TOKEN` | No | Optional Hugging Face authenticated access |
-| `YOUTUBE_CLIENT_ID` | Later | YouTube OAuth |
-| `YOUTUBE_CLIENT_SECRET` | Later | YouTube OAuth |
-| `YOUTUBE_REFRESH_TOKEN` | Later | Upload authorization |
+## Secrets
 
-Do not put keys in source files, issues, commits, or chat messages. Never expose secret values in Actions logs.
+Add credentials only through **Settings → Secrets and variables → Actions**. Never paste secrets into chat, source files, issues or logs. The preflight checks only whether expected secrets exist; it must never print values.
+
+| Secret | Purpose | Required now |
+|---|---|---:|
+| `GEMINI_API_KEY` | Optional script/storyboard assistance | No |
+| `HF_TOKEN` | Optional Hugging Face access | No |
+| `YOUTUBE_CLIENT_ID` | YouTube OAuth | Later |
+| `YOUTUBE_CLIENT_SECRET` | YouTube OAuth | Later |
+| `YOUTUBE_REFRESH_TOKEN` | YouTube upload authorization | Later |
 
 ## Run
 
 GitHub → Actions → **Kids Video Pipeline - Preflight** → Run workflow.
 
-This first version only checks configuration and prints a safe readiness report. It does not generate or upload videos yet.
+## Status
 
-## Next milestones
+- [x] Create repository and preflight.
+- [x] Generate weekly four-episode brief with both formats.
+- [ ] Test a lawful, no-cost source-footage route for baby compilations.
+- [ ] Test a genuinely free 3D animation/rendering route.
+- [ ] Build and review a real 3–5 minute pilot of each format.
+- [ ] Enable upload only after successful pilot review.
 
-- [ ] Confirm repository and Actions permissions
-- [ ] Run preflight successfully
-- [ ] Test one no-cost image/animation route
-- [ ] Assemble one 3–5 minute pilot from licensed assets
-- [ ] Verify YouTube upload permissions
-- [ ] Enable the four-per-week schedule only after pilot quality passes
+## Child-directed content
 
-## Child-safety and originality
-
-Create original scripts and characters. Avoid collecting children's personal information, using copyrighted songs/characters without permission, or generating unsafe/inappropriate scenes. Mark uploads as **Made for Kids** when the content is directed to children.
+Set YouTube's audience correctly (including Made for Kids where applicable). Do not collect children's personal information. Use respectful, safe, age-appropriate material.
