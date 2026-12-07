@@ -1,0 +1,10 @@
+{
+  "channel_name": "Kids Learning & Rhymes",
+  "language": "English",
+  "videos_per_week": 4,
+  "duration_seconds": { "min": 180, "max": 300 },
+  "aspect_ratio": "16:9",
+  "target_resolution": "1920x1080",
+  "schedule_utc": ["0 2 * * 1", "0 2 * * 2", "0 2 * * 4", "0 2 * * 6"],
+  "content_pillars": ["nursery rhymes", "ABC and phonics", "numbers and colors", "animals and nature", "kindness and everyday learning"]
+}
