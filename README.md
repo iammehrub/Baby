@@ -1,40 +1,43 @@
 # Bangla Animation Studio
 
-**A free-first, quality-gated production workspace for original Bengali 2D/2.5D animated mystery and suspense stories.**
+**A free-first, quality-gated production workspace for original Bengali animated mystery and suspense stories.**
 
-This repository was previously a kids-channel planning project. It is being repurposed as the **Bangla Animation Studio** at the owner's request. The GitHub repository slug remains `Baby` for now.
-
-## Production goal
-Create original Bengali animated stories with recurring characters, cinematic staging and a polished soundscape. The planned first story is a Japanese school-bathroom legend that follows a Japanese woman to Bangladesh. Keep suspense atmospheric and non-graphic.
+The canonical project lives in this GitHub repository. Production code, scene manifests, CI checks and deliverables belong here; no external animation editor is the source of truth.
 
 ## Production pipeline
-1. Story room — hook, escalation, character motivation, twist, payoff, Bengali dialogue and scene timing.
-2. Visual bible — turnarounds, proportions, costume/colour locks, expression sheets, prop and background continuity.
-3. Storyboard & animatic — shot sizes, camera angles, screen direction, staging, timing and transitions.
-4. Character animation — Blender rigs, body acting, facial controls, gestures, walk/turn/idle cycles and secondary motion.
-5. Bengali voice & lip-sync — compare Bengali-capable TTS candidates; align approved dialogue to visemes; manually review every line.
-6. Sound design — dialogue cleanup, ambience, Foley, suspense cues, score, ducking, fades and loudness checks.
-7. Edit & subtitles — FFmpeg assembly, Bengali subtitle timing/font checks, transitions and credits.
+1. Story room — hook, escalation, character motivation, twist, Bengali dialogue and scene timing.
+2. Visual bible — recurring character turnarounds, proportions, costume/colour locks, expression sheets, props and backgrounds.
+3. Storyboard & animatic — shot IDs, shot sizes, camera angles, screen direction, staging, timing and transitions.
+4. Animation — Blender scene/character rigs, body acting, facial controls, gestures, walk/turn/idle cycles, secondary motion and motivated camera movement.
+5. Bengali voice & lip-sync — benchmark Bengali-capable TTS, align approved dialogue to a transcript-linked viseme timeline, manually review every line.
+6. Sound — dialogue cleanup, ambience, Foley, suspense cues, score, ducking, fades and loudness checks.
+7. Edit & subtitles — FFmpeg assembly, Bengali subtitle/font checks, transitions and credits.
 8. Thumbnail & metadata — readable 16:9 thumbnail, title options, description and upload checklist.
-9. Quality control — technical validation, continuity, audio peaks, subtitle review and asset-license manifest.
+9. Quality control — manifest consistency, subtitle timing, codec/resolution/fps/duration, audio peaks, continuity and asset-license manifest.
 
-## 30-repository toolchain
-See [Toolchain catalogue](docs/TOOLCHAIN_CATALOG.md) and machine-readable [config/toolchain.json](config/toolchain.json). It contains 30 distinct upstream repositories grouped into Core, Optional and Experimental tiers. This is a curated compatibility map, **not** a claim that all 30 are installed or automatically run. Only tools that pass task-specific checks are promoted to the default pipeline.
+## Research-backed upstream toolchain
+See docs/TOOLCHAIN_CATALOG.md and config/toolchain.json. The catalogue is a curated compatibility map, not a claim that every upstream app is installed or integrated. Blender + FFmpeg form the render spine; optional tools are selected by task and tested before promotion.
 
-## Current executable test
-GitHub Actions smoke test renders a short procedural Blender corridor scene, encodes a test MP4 with FFmpeg, validates the output, and uploads an artifact. It does not yet validate story animation, Bengali TTS, Bengali lip-sync, final subtitles, thumbnails or complete episode quality.
+- Blender: https://github.com/blender/blender — scripted 3D/2.5D scenes and rendering.
+- OpenToonz: https://github.com/opentoonz/opentoonz — hand-drawn/cel animation and compositing.
+- Rhubarb Lip Sync: https://github.com/DanielSWolf/rhubarb-lip-sync — useful mouth-cue generator, but its recognizer is not assumed to understand Bengali.
+- Mithi Bengali TTS: https://huggingface.co/Oomni/mithi-v2-flash — Bengali-capable model candidate; voice quality must be auditioned.
+- 2D animation workflow reference: https://github.com/piyalbasak/2d-animation-skill — production discipline, test renders and Bangla-specific guidance.
 
-Run locally:
-```bash
-python3 studio/check_toolchain.py
-blender --background --factory-startup --python studio/smoke_scene.py -- --frames-dir output/frames
-```
+## Executable checks
+- python3 studio/check_toolchain.py
+- python3 -m unittest discover -s tests -v
+- python3 studio/episode_qc.py --manifest examples/episode.template.json
+- blender --background --factory-startup --python studio/smoke_scene.py -- --frames-dir output/frames
 
-## Resource and licensing rules
+The episode QC tool can additionally validate final MP4 and SRT files using --manifest, --subtitles and --video arguments.
+
+## Current validation boundary
+GitHub Actions smoke scene proves that the Blender → FFmpeg → MP4 path works. It does not prove finished character acting, Bengali TTS quality, Bengali lip-sync accuracy, a completed story, or professional episode quality. Those require a real pilot, frame-by-frame review and a human Bengali language pass.
+
+## Free-resource and licensing rules
 - Free/open-source does not mean unlimited compute. GitHub Actions CPU runners are for tests, not unlimited GPU rendering or AI inference.
-- Model weights, voices, datasets, fonts and assets may have licenses separate from the repository code. Verify exact terms before publishing.
-- No real-person voice cloning without permission. Human review is required before public release.
+- Model weights, voices, datasets, fonts and assets may have licenses separate from repository code. Verify exact terms before publishing.
+- Do not clone a real person's voice without permission.
 - Do not commit API keys, tokens, private voice samples or copyrighted source assets.
-
-## Roadmap
-See [production roadmap](docs/PRODUCTION_ROADMAP.md), [creative direction](docs/creative_direction.md), and [tool research](docs/tool_research.md).
+- Keep suspense atmospheric and non-graphic.
