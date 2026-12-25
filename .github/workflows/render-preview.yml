@@ -1,6 +1,11 @@
 name: Render 60-second Bengali Preview
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/render-preview.yml'
+      - 'studio/render_preview.py'
   workflow_dispatch:
 
 permissions:
