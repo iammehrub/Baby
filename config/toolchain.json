@@ -175,7 +175,7 @@
     },
     {
       "id": "rhubarb",
-      "repo": "Rhubarb-Lip-Sync/Rhubarb-Lip-Sync",
+      "repo": "DanielSWolf/rhubarb-lip-sync",
       "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
       "task": "Audio-to-mouth-cue lip-sync",
       "tier": "experimental",
