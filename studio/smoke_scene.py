@@ -151,12 +151,8 @@ def main():
     for frame, energy in [(1, 450), (18, 360), (21, 470), (44, 390), (47, 450), (72, 410)]:
         light.data.energy = energy
         light.data.keyframe_insert(data_path="energy", frame=frame)
-    # Smooth interpolation and render frames.
-    for obj in scene.objects:
-        if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:
-                    kp.interpolation = "BEZIER"
+    # Blender's default keyframe interpolation is Bezier; keep this compatible
+    # with Blender 5's layered Action API, which no longer exposes Action.fcurves.
     scene.render.filepath = os.path.join(frames_dir, "frame_")
     bpy.ops.render.render(animation=True)
     print("SMOKE_SCENE_RENDERED", frames_dir)
