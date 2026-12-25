@@ -1,0 +1,14 @@
+{
+  "episode_id": "pilot-template",
+  "title": "বাংলা অ্যানিমেশন স্টুডিও — এপিসোড টেমপ্লেট",
+  "canvas": {"width": 1920, "height": 1080, "fps": 24},
+  "shots": [
+    {"id": "S01", "duration_seconds": 4, "visual": "Establishing environment; define location, weather and time of day.", "camera": "Wide establishing shot; controlled slow push-in."},
+    {"id": "S02", "duration_seconds": 5, "visual": "Introduce the recurring character with a clear silhouette and readable action.", "camera": "Medium shot; motivated pan following the action."},
+    {"id": "S03", "duration_seconds": 5, "visual": "Reveal a story clue through a prop or background change.", "camera": "Insert close-up; rack focus or parallax transition."}
+  ],
+  "audio": {"dialogue_track": null, "music_track": null, "sfx_tracks": []},
+  "subtitles": {"file": null, "language": "bn"},
+  "credits": [],
+  "asset_licences": []
+}
