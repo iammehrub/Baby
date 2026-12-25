@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: bangla-animation-studio-smoke
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   render-smoke-test:
