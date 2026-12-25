@@ -1,0 +1,63 @@
+name: Render 60-second Bengali Preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install renderer, Bengali font, voice and encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-pil fonts-noto-core espeak ffmpeg
+
+      - name: Render 900 animated frames
+        env:
+          PREVIEW_OUTPUT_DIR: output/preview_frames
+        run: |
+          mkdir -p output/preview_frames
+          python3 studio/render_preview.py
+          test "$(find output/preview_frames -name 'f_*.jpg' | wc -l)" -eq 900
+
+      - name: Generate Bengali narration
+        run: |
+          mkdir -p output/voice
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/01.wav 'রাত বারোটা। হিমেল শেষবারের মতো স্কুলে ফিরে এলো।'
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/02.wav 'ক্লাসরুমের ভেতর থেকে শব্দ এলো। অথচ দরজাটা তালাবদ্ধ।'
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/03.wav 'আয়নায় সে নিজের ছায়া দেখল। কিন্তু ছায়াটা নড়ছিল না।'
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/04.wav 'তারপর অচেনা কণ্ঠ বলল, রক্তের রং কী?'
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/05.wav 'কয়েক সপ্তাহ পর, হিমেল নতুন বাসায় উঠল।'
+          espeak -v bn -s 142 -p 42 -a 190 -w output/voice/06.wav 'কিন্তু আয়নার ওপাশে এবারও সে একা ছিল না।'
+
+      - name: Encode narrated MP4
+        run: |
+          ffmpeg -y -framerate 15 -i output/preview_frames/f_%04d.jpg \
+            -i output/voice/01.wav -i output/voice/02.wav -i output/voice/03.wav \
+            -i output/voice/04.wav -i output/voice/05.wav -i output/voice/06.wav \
+            -f lavfi -i "anoisesrc=color=pink:amplitude=0.025:sample_rate=48000:duration=60" \
+            -f lavfi -i "sine=frequency=54:sample_rate=48000:duration=60" \
+            -f lavfi -i "sine=frequency=110:sample_rate=48000:duration=60" \
+            -filter_complex "[1:a]adelay=500|500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v1];[2:a]adelay=10500|10500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v2];[3:a]adelay=20500|20500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v3];[4:a]adelay=30500|30500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v4];[5:a]adelay=40500|40500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v5];[6:a]adelay=50500|50500,highpass=f=100,lowpass=f=6000,acompressor=threshold=-20dB:ratio=3:attack=8:release=100,volume=1.5[v6];[v1][v2][v3][v4][v5][v6]amix=inputs=6:normalize=0,alimiter=limit=0.85[voice];[7:a]lowpass=f=700,volume=0.22[wind];[8:a]volume=0.07,lowpass=f=100[drone];[9:a]volume=0.02,lowpass=f=180[undertone];[wind][drone][undertone]amix=inputs=3:normalize=0,afade=t=in:st=0:d=2,afade=t=out:st=57:d=3[bg];[bg][voice]amix=inputs=2:normalize=0,alimiter=limit=0.9,afade=t=in:st=0:d=0.3,afade=t=out:st=59:d=1[a]" \
+            -map 0:v -map "[a]" -t 60 -c:v libx264 -preset veryfast -crf 20 \
+            -pix_fmt yuv420p -r 15 -c:a aac -b:a 160k -ac 2 -movflags +faststart \
+            output/bangla-animation-preview.mp4
+
+      - name: Validate final MP4
+        run: |
+          python3 studio/quality_gate.py output/bangla-animation-preview.mp4
+          test "$(ffprobe -v error -show_entries format=duration -of csv=p=0 output/bangla-animation-preview.mp4 | cut -d. -f1)" = "60"
+
+      - name: Upload preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangla-animation-preview-60s
+          path: output/bangla-animation-preview.mp4
+          retention-days: 14
