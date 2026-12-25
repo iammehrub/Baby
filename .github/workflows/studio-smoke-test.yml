@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: bangla-animation-studio-smoke-v2
+  group: bangla-animation-studio-smoke-v3
   cancel-in-progress: true
 
 jobs:
@@ -20,12 +20,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Blender and FFmpeg
+      - name: Install Blender, EGL and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libglx0
+
+      - name: Validate curated toolchain
+        run: python3 studio/check_toolchain.py
 
       - name: Render animated corridor scene
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
           mkdir -p output/frames
           blender --background --factory-startup --python studio/smoke_scene.py -- --frames-dir output/frames
@@ -39,7 +44,7 @@ jobs:
             -c:a aac -b:a 128k -shortest output/studio-smoke-test.mp4
 
       - name: Validate render output
-        run: python studio/quality_gate.py output/studio-smoke-test.mp4
+        run: python3 studio/quality_gate.py output/studio-smoke-test.mp4
 
       - name: Upload smoke-test artifact
         uses: actions/upload-artifact@v4

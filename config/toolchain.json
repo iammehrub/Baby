@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "policy": "Curated upstream references; only core components are invoked by default. Optional and experimental tools are not auto-installed. Verify each upstream license and model/data license before each release.",
+  "default_execution": "CPU-friendly, local-first; GitHub Actions is smoke-test CI only, not unlimited rendering or GPU inference.",
+  "tools": [
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "url": "https://github.com/blender/blender",
+      "task": "3D/2.5D scene, character rigs, camera, lighting, render",
+      "tier": "core",
+      "integration": "smoke-tested renderer; story scenes pending",
+      "license": "GPL-2.0-or-later",
+      "resource": "high"
+    },
+    {
+      "id": "opentoonz",
+      "repo": "opentoonz/opentoonz",
+      "url": "https://github.com/opentoonz/opentoonz",
+      "task": "2D cel animation, compositing, hand-drawn effects",
+      "tier": "optional",
+      "integration": "manual interchange; not in CI",
+      "license": "BSD-3-Clause",
+      "resource": "medium"
+    },
+    {
+      "id": "synfig",
+      "repo": "synfig/synfig",
+      "url": "https://github.com/synfig/synfig",
+      "task": "2D vector tweening and bone-based motion",
+      "tier": "optional",
+      "integration": "candidate for selected 2D shots",
+      "license": "GPL-3.0-or-later",
+      "resource": "medium"
+    },
+    {
+      "id": "krita",
+      "repo": "KDE/krita",
+      "url": "https://github.com/KDE/krita",
+      "task": "Painted backgrounds, props, expression sheets, frame animation",
+      "tier": "optional",
+      "integration": "art asset workflow",
+      "license": "GPL-3.0-or-later",
+      "resource": "medium"
+    },
+    {
+      "id": "pencil2d",
+      "repo": "pencil2d/pencil",
+      "url": "https://github.com/pencil2d/pencil",
+      "task": "Traditional frame-by-frame 2D animation",
+      "tier": "optional",
+      "integration": "fallback hand-drawn workflow",
+      "license": "GPL-2.0-or-later",
+      "resource": "low"
+    },
+    {
+      "id": "storyboarder",
+      "repo": "WonderUnit/storyboarder",
+      "url": "https://github.com/WonderUnit/storyboarder",
+      "task": "Storyboard panels, shot planning, animatic",
+      "tier": "optional",
+      "integration": "pre-production",
+      "license": "MIT",
+      "resource": "low"
+    },
+    {
+      "id": "ffmpeg",
+      "repo": "FFmpeg/FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "task": "Video assembly, codecs, transitions, audio mix, loudness, subtitles",
+      "tier": "core",
+      "integration": "used by smoke workflow",
+      "license": "LGPL-2.1-or-later/GPL-2.0-or-later depending build",
+      "resource": "low"
+    },
+    {
+      "id": "audacity",
+      "repo": "audacity/audacity",
+      "url": "https://github.com/audacity/audacity",
+      "task": "Dialogue cleanup, noise inspection, waveform editing",
+      "tier": "optional",
+      "integration": "manual audio finishing",
+      "license": "GPL-3.0-or-later",
+      "resource": "low"
+    },
+    {
+      "id": "kdenlive",
+      "repo": "KDE/kdenlive",
+      "url": "https://github.com/KDE/kdenlive",
+      "task": "Timeline editing, titles, final human review",
+      "tier": "optional",
+      "integration": "manual finishing editor",
+      "license": "GPL-3.0-or-later",
+      "resource": "medium"
+    },
+    {
+      "id": "shotcut",
+      "repo": "mltframework/shotcut",
+      "url": "https://github.com/mltframework/shotcut",
+      "task": "Alternative timeline editing and filters",
+      "tier": "optional",
+      "integration": "alternative to Kdenlive; choose one",
+      "license": "GPL-3.0-or-later",
+      "resource": "medium"
+    },
+    {
+      "id": "openshot",
+      "repo": "OpenShot/openshot-qt",
+      "url": "https://github.com/OpenShot/openshot-qt",
+      "task": "Simple edit assembly and keyframed titles",
+      "tier": "optional",
+      "integration": "beginner-friendly editor alternative",
+      "license": "GPL-3.0-or-later",
+      "resource": "medium"
+    },
+    {
+      "id": "subtitle-edit",
+      "repo": "SubtitleEdit/subtitleedit",
+      "url": "https://github.com/SubtitleEdit/subtitleedit",
+      "task": "Subtitle timing, spell-check and format conversion",
+      "tier": "optional",
+      "integration": "human-reviewed Bengali subtitle QA",
+      "license": "GPL-3.0-or-later",
+      "resource": "low"
+    },
+    {
+      "id": "whisper-cpp",
+      "repo": "ggml-org/whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "task": "Offline speech recognition and draft transcript",
+      "tier": "optional",
+      "integration": "Bengali accuracy must be benchmarked",
+      "license": "MIT",
+      "resource": "medium"
+    },
+    {
+      "id": "faster-whisper",
+      "repo": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "task": "Speech recognition and word timestamps",
+      "tier": "optional",
+      "integration": "CPU/quantized option; benchmark Bengali",
+      "license": "MIT",
+      "resource": "medium"
+    },
+    {
+      "id": "piper",
+      "repo": "OHF-Voice/piper1-gpl",
+      "url": "https://github.com/OHF-Voice/piper1-gpl",
+      "task": "Local neural TTS runtime",
+      "tier": "experimental",
+      "integration": "only if a suitable Bengali voice/model license is verified",
+      "license": "GPL-3.0; voice models have separate licenses",
+      "resource": "medium"
+    },
+    {
+      "id": "coqui-tts",
+      "repo": "coqui-ai/TTS",
+      "url": "https://github.com/coqui-ai/TTS",
+      "task": "TTS framework and model experimentation",
+      "tier": "experimental",
+      "integration": "Bengali model availability and model terms vary",
+      "license": "MPL-2.0; models vary",
+      "resource": "high"
+    },
+    {
+      "id": "indic-tts",
+      "repo": "AI4Bharat/Indic-TTS",
+      "url": "https://github.com/AI4Bharat/Indic-TTS",
+      "task": "Indic-language TTS research including Bengali",
+      "tier": "experimental",
+      "integration": "model setup is heavy; benchmark voice quality and terms",
+      "license": "See repository/model-specific terms",
+      "resource": "high"
+    },
+    {
+      "id": "rhubarb",
+      "repo": "Rhubarb-Lip-Sync/Rhubarb-Lip-Sync",
+      "url": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "task": "Audio-to-mouth-cue lip-sync",
+      "tier": "experimental",
+      "integration": "English-oriented recognition; not trusted for Bengali without review",
+      "license": "MIT",
+      "resource": "low"
+    },
+    {
+      "id": "papagayo",
+      "repo": "morevnaproject/papagayo-ng",
+      "url": "https://github.com/morevnaproject/papagayo-ng",
+      "task": "Manual phoneme/viseme timing",
+      "tier": "optional",
+      "integration": "manual Bengali viseme timing candidate",
+      "license": "GPL-2.0-or-later",
+      "resource": "low"
+    },
+    {
+      "id": "blender-lipsync-addon",
+      "repo": "Charley3d/lip-sync",
+      "url": "https://github.com/Charley3d/lip-sync",
+      "task": "Blender 2D mouth-shape animation workflow",
+      "tier": "optional",
+      "integration": "adapt only after Bengali viseme validation",
+      "license": "GPL-3.0",
+      "resource": "low"
+    },
+    {
+      "id": "comfyui",
+      "repo": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "task": "Node-based image generation and image workflow orchestration",
+      "tier": "experimental",
+      "integration": "not run on free CI; optional external GPU required",
+      "license": "GPL-3.0",
+      "resource": "very high"
+    },
+    {
+      "id": "rembg",
+      "repo": "danielgatis/rembg",
+      "url": "https://github.com/danielgatis/rembg",
+      "task": "Background removal for approved character/prop assets",
+      "tier": "optional",
+      "integration": "asset-prep utility",
+      "license": "MIT",
+      "resource": "medium"
+    },
+    {
+      "id": "real-esrgan",
+      "repo": "xinntao/Real-ESRGAN",
+      "url": "https://github.com/xinntao/Real-ESRGAN",
+      "task": "Image restoration/upscaling for artwork",
+      "tier": "experimental",
+      "integration": "optional; avoid over-sharpening and verify model terms",
+      "license": "BSD-3-Clause; model/data terms vary",
+      "resource": "high"
+    },
+    {
+      "id": "pillow",
+      "repo": "python-pillow/Pillow",
+      "url": "https://github.com/python-pillow/Pillow",
+      "task": "Thumbnail layout, title cards, image QA and contact sheets",
+      "tier": "core",
+      "integration": "planned deterministic asset tooling",
+      "license": "MIT-CMU",
+      "resource": "low"
+    },
+    {
+      "id": "imagemagick",
+      "repo": "ImageMagick/ImageMagick",
+      "url": "https://github.com/ImageMagick/ImageMagick",
+      "task": "Batch image conversion, montage, resize and format QA",
+      "tier": "optional",
+      "integration": "asset utility",
+      "license": "ImageMagick",
+      "resource": "low"
+    },
+    {
+      "id": "librosa",
+      "repo": "librosa/librosa",
+      "url": "https://github.com/librosa/librosa",
+      "task": "Audio analysis, silence detection and timing diagnostics",
+      "tier": "optional",
+      "integration": "audio QA candidate",
+      "license": "ISC",
+      "resource": "medium"
+    },
+    {
+      "id": "pydub",
+      "repo": "jiaaro/pydub",
+      "url": "https://github.com/jiaaro/pydub",
+      "task": "Dialogue and effects clip editing/assembly",
+      "tier": "optional",
+      "integration": "audio utility; FFmpeg backend",
+      "license": "MIT",
+      "resource": "low"
+    },
+    {
+      "id": "google-fonts",
+      "repo": "google/fonts",
+      "url": "https://github.com/google/fonts",
+      "task": "Bengali typography and subtitle font source",
+      "tier": "core",
+      "integration": "font selection only after per-font license check",
+      "license": "Mixed; per-family license",
+      "resource": "low"
+    },
+    {
+      "id": "manim",
+      "repo": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim",
+      "task": "Motion-graphic explainers, diagrams and title sequences",
+      "tier": "optional",
+      "integration": "not primary character animation",
+      "license": "MIT",
+      "resource": "medium"
+    },
+    {
+      "id": "moviepy",
+      "repo": "Zulko/moviepy",
+      "url": "https://github.com/Zulko/moviepy",
+      "task": "Python-based clip assembly and automated edits",
+      "tier": "optional",
+      "integration": "alternative orchestration; FFmpeg remains primary",
+      "license": "MIT",
+      "resource": "medium"
+    }
+  ]
+}
