@@ -1,51 +1,48 @@
-# Production roadmap
+# Bangla Animation Studio — Production Roadmap
 
-## Target
-Four original, child-safe 3–5 minute videos per week. Initial milestone is one pilot video, not bulk publishing.
+## Phase 0 — Reuse the existing repository
+The existing `iammehrub/Baby` repository is retained and repurposed. Existing files remain in history. The old kids-channel workflow is replaced by a manual/push-triggered animation smoke test; no automatic publishing schedule remains.
 
-## Production stages
+## Phase 1 — Reproducible render foundation
+- Blender headless scene creation and frame rendering.
+- FFmpeg encode and audio mux.
+- Automated checks for codec, frame size, frame rate, duration and audio stream.
+- Save the smoke-test MP4 as a GitHub Actions artifact.
 
-### Stage 1 — Preflight (implemented)
-- GitHub Actions checks that the repository and Python environment are usable.
-- Secret presence is reported without displaying secret values.
-- No third-party generation or upload endpoint is called.
+## Phase 2 — Story and visual development
+- One-page story premise, hook and ending reveal.
+- Character bible: front/side/three-quarter views, silhouette, scale, costume, palette and expression sheet.
+- Location bible: school corridor, bathroom, Bangladesh home and transitional spaces.
+- Shot list with lens/framing, camera movement, screen direction, lighting and timing.
+- Animatic review before full animation.
 
-### Stage 2 — Script and storyboard
-- Optional Gemini API integration for original scripts, lyrics, shot lists, and age-appropriate vocabulary.
-- Human review before production.
-- Avoid copyrighted characters, copied melodies, and unlicensed lyrics.
+## Phase 3 — Bengali dialogue
+- Audition Mithi v2 Flash voices in Bengali; compare pronunciation of names, colloquial dialogue, pauses and emotional range.
+- If the compact model sounds flat, use recorded human dialogue rather than forcing it.
+- Maintain a pronunciation dictionary for names and Japanese/Bengali words.
+- Store line IDs, speaker IDs, text, audio path and reviewed timestamps.
+- Build Bengali viseme timing from the reviewed transcript/audio; manually correct ambiguous syllables.
 
-### Stage 3 — Visual assets
-- Prefer original reusable character designs and backgrounds.
-- Use free assets only when the asset licence explicitly allows the intended use.
-- Store an asset manifest with source URL, author, licence, and attribution requirements.
-- Wan 2.2 is an experimental animation route. A free public demo may be rate-limited, unavailable, or unsuitable for repeat production. Do not assume free GPU inference is unlimited.
+## Phase 4 — Character animation and cinematic craft
+- Reusable character rigs with head, torso, arms, hands, legs and facial controls.
+- Key poses, anticipation, follow-through, easing, weight shifts, walk cycles and secondary motion.
+- Eye-line, blinking, expression changes, hand acting and interaction with props.
+- Camera language: establishing wides, over-shoulder shots, inserts, reaction close-ups, controlled push-ins and motivated cuts.
+- Multi-plane backgrounds and parallax; consistent perspective and screen direction.
+- Lighting continuity, colour scripts, practical light sources, fog/dust only where motivated.
 
-### Stage 4 — Audio
-- Use original narration and music with documented commercial-use permission.
-- YouTube Audio Library assets must be checked for attribution requirements.
-- Do not use Suno free-tier tracks for monetized videos unless its current licence explicitly grants the necessary rights.
+## Phase 5 — Sound and post
+- Dialogue cleanup, room tone, location ambience, Foley, transitions and original/licensed score.
+- Dialogue-first mix; duck ambience/music under speech.
+- FFmpeg loudness and true-peak checks; no clipping or unintelligible dialogue.
+- Bengali subtitles with correct line breaks, timing and safe margins.
+- Colour grade, title cards, credits, thumbnail still and final encode.
 
-### Stage 5 — Assembly and quality checks
-- Use FFmpeg to assemble licensed images/video, narration, music, captions, and transitions.
-- Validate final duration (180–300 seconds), 16:9 aspect ratio, audio presence, and successful MP4 encoding.
-- Keep a human approval gate before publishing.
+## Phase 6 — Release gate
+- Visual review for character/prop/background continuity, motion glitches, flicker and awkward holds.
+- Audio review for pronunciation, performance, volume balance, clipping and cue timing.
+- Subtitle review and asset-rights audit.
+- Human approval before any upload. Upload integration remains disabled.
 
-### Stage 6 — YouTube
-- Use YouTube OAuth and the YouTube Data API.
-- Upload as private/unlisted for the pilot.
-- Verify Made for Kids designation where applicable.
-- Enable scheduled publishing only after the pilot is reviewed.
-
-## Free-tier reality
-
-Free model weights do not mean free inference. Cloud GPU availability, daily quotas, model queue time, API limits, and commercial-use terms can change. If a free service cannot reliably produce the needed shots, use a lower-motion FFmpeg assembly fallback rather than silently calling a paid endpoint.
-
-## Rollout gates
-
-1. Preflight passes.
-2. Script/asset workflow works with no paid service.
-3. One complete pilot is rendered.
-4. Pilot is checked for licensing, quality, duration, audio, and child safety.
-5. YouTube private upload succeeds.
-6. Only then consider enabling a four-video weekly schedule.
+## Honest free-tier limits
+GitHub Actions standard runners are CPU-based and time-limited. They can run smoke tests and modest renders, but are not a free unlimited AI video/GPU service. AI model weights may be free while compute is not. No service is considered integrated until a real end-to-end test passes.

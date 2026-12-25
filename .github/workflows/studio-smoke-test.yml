@@ -1,0 +1,49 @@
+name: Bangla Animation Studio — Render Smoke Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bangla-animation-studio-smoke
+  cancel-in-progress: false
+
+jobs:
+  render-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Render animated corridor scene
+        run: |
+          mkdir -p output/frames
+          blender --background --factory-startup --python studio/smoke_scene.py -- --frames-dir output/frames
+
+      - name: Encode MP4 and add ambience test track
+        run: |
+          ffmpeg -y -framerate 24 -i output/frames/frame_%04d.png \
+            -f lavfi -i "sine=frequency=82:duration=3:sample_rate=48000" \
+            -filter_complex "[1:a]volume=0.06,afade=t=in:st=0:d=0.5,afade=t=out:st=2.5:d=0.5[a]" \
+            -map 0:v:0 -map "[a]" -t 3 -c:v libx264 -pix_fmt yuv420p \
+            -c:a aac -b:a 128k -shortest output/studio-smoke-test.mp4
+
+      - name: Validate render output
+        run: python studio/quality_gate.py output/studio-smoke-test.mp4
+
+      - name: Upload smoke-test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bangla-animation-studio-smoke-test
+          path: output/studio-smoke-test.mp4
+          retention-days: 7

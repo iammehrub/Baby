@@ -1,37 +1,45 @@
 {
-  "channel_name": "Kids Fun & Learning",
-  "language": "English",
-  "videos_per_week": 4,
-  "duration_seconds": {
-    "min": 180,
-    "max": 300
+  "project_name": "Bangla Animation Studio",
+  "channel_language": "Bengali",
+  "story_genre": ["mystery", "supernatural suspense", "folklore"],
+  "content_safety": {
+    "non_graphic": true,
+    "no_gore": true,
+    "no_real_person_voice_cloning_without_permission": true,
+    "human_review_before_publication": true
   },
-  "aspect_ratio": "16:9",
-  "target_resolution": "1920x1080",
-  "schedule_utc": [
-    "0 2 * * 1",
-    "0 2 * * 2",
-    "0 2 * * 4",
-    "0 2 * * 6"
-  ],
-  "weekly_mix": {
-    "realistic_baby_moments": 2,
-    "original_3d_cartoon_rhymes": 2
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "container": "mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "target_aspect_ratio": "16:9"
   },
-  "content_pillars": [
-    "funny baby moments using licensed/consented footage",
-    "original 3D nursery rhymes",
-    "ABC and phonics songs",
-    "numbers, colors and animals",
-    "kindness and everyday learning"
-  ],
-  "production_policy": {
+  "story_targets": {
+    "hook_seconds": 12,
+    "scene_count_target": 12,
+    "shot_variation_required": true,
+    "character_continuity_required": true,
+    "subtitle_language": "Bengali"
+  },
+  "pipeline": {
+    "animation_engine": "Blender",
+    "optional_2d_finishing": "OpenToonz",
+    "tts_candidate": "Oomni/mithi-v2-flash",
+    "tts_language_code": "bn",
+    "lip_sync_method": "transcript_viseme_timeline_with_manual_review",
+    "post_production": "FFmpeg",
     "free_first": true,
-    "no_paid_api_calls": true,
-    "no_unlicensed_child_footage": true,
-    "no_copied_characters_or_songs": true,
-    "require_human_quality_review_before_upload": true,
-    "enable_video_generation": false,
-    "enable_youtube_upload": false
+    "paid_api_calls_enabled": false,
+    "youtube_upload_enabled": false
+  },
+  "quality_gates": {
+    "require_audio_stream": true,
+    "require_video_stream": true,
+    "require_1080p_for_final": true,
+    "require_human_voice_and_lip_sync_review": true,
+    "require_asset_licence_manifest": true
   }
 }
