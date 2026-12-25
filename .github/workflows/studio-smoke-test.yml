@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: bangla-animation-studio-smoke
+  group: bangla-animation-studio-smoke-v2
   cancel-in-progress: true
 
 jobs:
