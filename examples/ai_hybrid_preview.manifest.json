@@ -1,0 +1,46 @@
+{
+  "project": "Bangla Animation Studio",
+  "preview_id": "baby-hybrid-pilot-20s",
+  "title": "আয়নার ওপাশে",
+  "duration_seconds": 20,
+  "file": "baby_hybrid_preview.mp4",
+  "video": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 480,
+    "codec": "H.264"
+  },
+  "audio": {
+    "codec": "AAC",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "contains_spoken_narration": false,
+    "contains_original_ambience_and_sound_effects": true
+  },
+  "scenes": [
+    "rainy exterior and character entrance",
+    "bedroom clock and room reveal",
+    "corridor light and door movement",
+    "mirror reflection and reaction",
+    "final suspense reveal"
+  ],
+  "production_method": {
+    "renderer": "Pillow and FFmpeg hybrid 2D pilot",
+    "ai_video_model_used": false,
+    "openbone_used": false,
+    "mithi_tts_used": false
+  },
+  "validation": {
+    "frame_count_verified": true,
+    "duration_verified": true,
+    "audio_stream_verified": true,
+    "full_decode_test": "passed",
+    "contact_sheet_reviewed": true
+  },
+  "limitations": [
+    "This is a hybrid 2D pilot, not an LTX/Wan generated video.",
+    "No spoken Bengali narration is included.",
+    "The pilot demonstrates an improved motion/sound/scene treatment, not final production quality."
+  ]
+}
