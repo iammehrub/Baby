@@ -1,0 +1,52 @@
+name: OpenBone Character Rig Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'package.json'
+      - 'scripts/create_openbone_character.mjs'
+      - 'examples/character/**'
+      - '.github/workflows/openbone-character.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rig-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install OpenBone
+        run: npm install --no-audit --no-fund
+
+      - name: Generate reusable rig
+        run: npm run character:build
+
+      - name: Validate project
+        run: npm run character:validate
+
+      - name: Render a walk-cycle frame
+        run: |
+          mkdir -p output/openbone
+          npm run character:render
+          test -s output/openbone/baby_hero_walk.png
+
+      - name: Upload generated rig and render
+        uses: actions/upload-artifact@v4
+        with:
+          name: baby-openbone-rig-smoke-test
+          path: |
+            examples/character/baby_hero.obone
+            output/openbone/baby_hero_walk.png
+          retention-days: 7
