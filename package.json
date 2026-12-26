@@ -1,0 +1,19 @@
+{
+  "name": "baby-bangla-animation-studio",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Free-first Bengali animation studio with OpenBone and local ComfyUI adapters",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "character:build": "node scripts/create_openbone_character.mjs",
+    "character:validate": "openbone validate examples/character/baby_hero.obone",
+    "character:render": "openbone render examples/character/baby_hero.obone --animation walk --time 0.5 --out output/openbone/baby_hero_walk.png",
+    "mcp:openbone": "openbone-mcp --project examples/character/baby_hero.obone"
+  },
+  "dependencies": { "@openbone/core": "latest" },
+  "devDependencies": {
+    "@openbone/cli": "latest",
+    "@openbone/mcp": "latest"
+  }
+}
