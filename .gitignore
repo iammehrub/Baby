@@ -11,6 +11,12 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.venv_mithi/
+
+# Node and local model runtimes
+node_modules/
+models/
+ComfyUI/
 
 # Generated media and temporary files
 output/
