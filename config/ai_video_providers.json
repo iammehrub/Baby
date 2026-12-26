@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "research_date": "2026-12-26",
+  "policy": "Research candidates only. No secrets. Do not mark integrated until a real benchmark passes.",
+  "quality_gates": {
+    "reject_low_resolution_upscale_as_native_quality": true,
+    "reject_duplicate_frame_fps_conversion_as_true_motion": true,
+    "require_character_reference_consistency_review": true,
+    "require_full_audio_listen_through": true,
+    "require_dialogue_not_cut": true,
+    "require_human_visual_review_before_publish": true
+  },
+  "video_models": [
+    {
+      "id": "ltx-2.5",
+      "repo": "Lightricks/LTX-2",
+      "model": "Lightricks/LTX-2.5",
+      "role": "first_hosted_quality_benchmark",
+      "url": "https://huggingface.co/spaces/kotices/LTX-2.5-demo",
+      "license": "Apache-2.0 code; separate LTX-2.x Community License for weights",
+      "hardware": "Official minimum 32GB NVIDIA VRAM, 32GB RAM, 100GB storage",
+      "free_access": "Public demo only; ZeroGPU queue and quota apply",
+      "status": "research_candidate_not_integrated"
+    },
+    {
+      "id": "wan2.2-ti2v-5b",
+      "repo": "Wan-Video/Wan2.2",
+      "model": "Wan-AI/Wan2.2-TI2V-5B",
+      "role": "second_image_to_video_benchmark",
+      "url": "https://huggingface.co/spaces/Wan-AI/Wan-2.2-5B",
+      "license": "Apache-2.0 model card",
+      "hardware": "Official 720p example recommends at least 24GB VRAM",
+      "free_access": "Public Space availability and queue can change",
+      "status": "research_candidate_not_integrated"
+    },
+    {
+      "id": "wan2.2-animate-14b",
+      "repo": "Wan-Video/Wan2.2",
+      "role": "reference_driven_character_motion",
+      "hardware": "Large 14B model; suitable hosted GPU required",
+      "status": "experimental"
+    },
+    {
+      "id": "scail-2",
+      "repo": "zai-org/SCAIL-2",
+      "role": "multi-reference-character-motion-transfer",
+      "license": "Apache-2.0 repository; verify model/data terms",
+      "hardware": "Large inference/preprocessing stack; low-spec minimum not confirmed",
+      "status": "experimental"
+    }
+  ],
+  "character_animation": [
+    {
+      "id": "openbone",
+      "repo": "UXCentury/open-bone",
+      "url": "https://openbone.io/",
+      "role": "reusable-2d-character-rigs",
+      "license": "MIT",
+      "tasks": [
+        "bones",
+        "weighted-mesh",
+        "IK",
+        "facial-animation",
+        "lip-sync",
+        "video-export"
+      ],
+      "status": "preferred-benchmark"
+    },
+    {
+      "id": "blender",
+      "repo": "blender/blender",
+      "role": "3d-2.5d-rigging-camera-lighting-render",
+      "status": "existing-render-core"
+    }
+  ],
+  "voice": [
+    {
+      "id": "mithi-v2-flash",
+      "model": "Oomni/mithi-v2-flash",
+      "role": "first-bengali-tts-benchmark",
+      "license": "Apache-2.0",
+      "size": "about 199MB",
+      "hardware": "CPU inference supported",
+      "status": "research-candidate"
+    },
+    {
+      "id": "chatterbox-bangla",
+      "model": "BosonLab/chatterbox-bangla",
+      "role": "second-bengali-tts-benchmark",
+      "license": "MIT on model card; verify base model/dataset terms",
+      "status": "research-candidate"
+    },
+    {
+      "id": "whisper",
+      "repo": "openai/whisper",
+      "role": "subtitle-transcription-and-audio-QC",
+      "license": "MIT",
+      "status": "optional"
+    }
+  ],
+  "free_compute": [
+    {
+      "id": "huggingface-zerogpu",
+      "url": "https://huggingface.co/docs/hub/spaces-zerogpu",
+      "quota": "5 GPU minutes/day for logged-in free accounts; 2 minutes/day unauthenticated; xlarge consumes quota faster",
+      "status": "pilot-only"
+    },
+    {
+      "id": "kaggle",
+      "url": "https://www.kaggle.com/docs/efficient-gpu-usage",
+      "hardware": "Free NVIDIA P100 availability and quota subject to demand/account status",
+      "status": "experimentation-only"
+    },
+    {
+      "id": "wan2-video",
+      "url": "https://wan2.video/",
+      "quota": "Public third-party GPU queues; usage limits and uptime not guaranteed",
+      "status": "manual-tests-only"
+    },
+    {
+      "id": "modelscope",
+      "url": "https://modelscope.ai/posts/434366",
+      "quota": "Free daily API claims; exact video quota not confirmed",
+      "status": "experimental"
+    }
+  ],
+  "audio_rules": {
+    "chunk_by": "complete-paragraph-or-speaker-turn",
+    "preserve_natural_pauses": true,
+    "stitch_with": "room-tone-and-gentle-crossfade",
+    "never_cut_phonemes": true,
+    "listen_to_full_track_before_animation": true
+  }
+}
