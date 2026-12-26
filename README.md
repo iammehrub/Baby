@@ -15,6 +15,9 @@ The canonical project lives in this GitHub repository. Production code, scene ma
 8. Thumbnail & metadata — readable 16:9 thumbnail, title options, description and upload checklist.
 9. Quality control — manifest consistency, subtitle timing, codec/resolution/fps/duration, audio peaks, continuity and asset-license manifest.
 
+## AI video model research
+See [docs/ai_video_research_2026-12-26.md](docs/ai_video_research_2026-12-26.md) and [config/ai_video_providers.json](config/ai_video_providers.json) for the new research on LTX-2.5, Wan 2.2, SCAIL-2, OpenBone, free hosted GPU routes and Bengali TTS candidates. These are research candidates, not claimed integrations; run and review the benchmark before promoting any provider.
+
 ## Creator reference analysis
 See [docs/reference_analysis_free_workflow.md](docs/reference_analysis_free_workflow.md) for findings from Bengali story-animation channels, a transparent evidence boundary, and a zero-subscription toolchain. The analysis does not claim that every creator uses the same software.
 
