@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "research_date": "2026-12-26",
-  "policy": "Research candidates only. No secrets. Do not mark integrated until a real benchmark passes.",
+  "policy": "No secrets. OpenBone, local TTS and ComfyUI workflow adapters are in the repository. Large AI model weights and GPU execution remain local optional installs; status must not imply weights are installed.",
   "quality_gates": {
     "reject_low_resolution_upscale_as_native_quality": true,
     "reject_duplicate_frame_fps_conversion_as_true_motion": true,
@@ -20,7 +20,8 @@
       "license": "Apache-2.0 code; separate LTX-2.x Community License for weights",
       "hardware": "Official minimum 32GB NVIDIA VRAM, 32GB RAM, 100GB storage",
       "free_access": "Public demo only; ZeroGPU queue and quota apply",
-      "status": "research_candidate_not_integrated"
+      "status": "adapter_added_weights_and_workflow_required",
+      "execution": "local ComfyUI API-format workflow through studio/comfyui_adapter.py"
     },
     {
       "id": "wan2.2-ti2v-5b",
@@ -31,7 +32,8 @@
       "license": "Apache-2.0 model card",
       "hardware": "Official 720p example recommends at least 24GB VRAM",
       "free_access": "Public Space availability and queue can change",
-      "status": "research_candidate_not_integrated"
+      "status": "adapter_added_weights_and_workflow_required",
+      "execution": "local ComfyUI API-format workflow through studio/comfyui_adapter.py"
     },
     {
       "id": "wan2.2-animate-14b",
@@ -64,7 +66,7 @@
         "lip-sync",
         "video-export"
       ],
-      "status": "preferred-benchmark"
+      "status": "rig_generator_and_MCP_config_added_CI_smoke_test_configured"
     },
     {
       "id": "blender",
@@ -81,7 +83,8 @@
       "license": "Apache-2.0",
       "size": "about 199MB",
       "hardware": "CPU inference supported",
-      "status": "research-candidate"
+      "status": "local_runner_added_model_download_required",
+      "execution": "scripts/mithi_tts.py"
     },
     {
       "id": "chatterbox-bangla",
@@ -130,5 +133,28 @@
     "stitch_with": "room-tone-and-gentle-crossfade",
     "never_cut_phonemes": true,
     "listen_to_full_track_before_animation": true
+  },
+  "local_adapters": {
+    "comfyui": {
+      "script": "studio/comfyui_adapter.py",
+      "base_url": "http://127.0.0.1:8188",
+      "workflow_format": "ComfyUI API-format JSON with __BABY_PROMPT__, optional __BABY_IMAGE__ and __BABY_SEED__ tokens",
+      "api_key_required": false,
+      "status": "implemented_local_client_model_specific_workflows_required"
+    },
+    "openbone": {
+      "package": "@openbone/core",
+      "mcp_package": "@openbone/mcp",
+      "cli_package": "@openbone/cli",
+      "rig_generator": "scripts/create_openbone_character.mjs",
+      "mcp_config": ".mcp.json",
+      "status": "dependencies_and_generator_added_CI_smoke_test_configured"
+    },
+    "mithi_tts": {
+      "script": "scripts/mithi_tts.py",
+      "model_dir": "models/mithi-v2-flash",
+      "install_script": "scripts/setup_free_stack.ps1 -InstallMithi",
+      "status": "local_runner_added_weights_and_dependencies_not_installed_in_GitHub"
+    }
   }
 }
