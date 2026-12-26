@@ -1,0 +1,97 @@
+{
+  "project": "Bangla Animation Studio",
+  "preview_id": "new-house-2-17-v3",
+  "story_title": "দরজার ওপাশে কে?",
+  "logline": "নতুন বাড়িতে দেয়ালের ঘড়ি ২:১৭-তে থেমে যায়; প্রতি রাতে দরজায় তিনবার টোকা পড়ে, আর আয়নায় দেখা যায় আরেকটি ছায়া।",
+  "duration_seconds": 60,
+  "final_output": {
+    "path_local": "bangla_animation_preview_v3.mp4",
+    "container": "mp4",
+    "video_codec": "H.264",
+    "audio_codec": "AAC stereo",
+    "width": 1280,
+    "height": 720,
+    "output_fps": 15,
+    "working_frame_size": "720x405",
+    "source_frame_rate": 8,
+    "frame_rate_conversion": "duplicate-frame fps conversion; not motion-compensated interpolation"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 7.5,
+      "purpose": "rainy exterior; introduce 2:17 mystery"
+    },
+    {
+      "id": 2,
+      "start": 7.5,
+      "end": 15,
+      "purpose": "family moves into old house; establish characters"
+    },
+    {
+      "id": 3,
+      "start": 15,
+      "end": 22.5,
+      "purpose": "clock insert; the time remains 2:17"
+    },
+    {
+      "id": 4,
+      "start": 22.5,
+      "end": 30,
+      "purpose": "corridor; three knocks and a familiar voice"
+    },
+    {
+      "id": 5,
+      "start": 30,
+      "end": 37.5,
+      "purpose": "close shot; Himel approaches the door"
+    },
+    {
+      "id": 6,
+      "start": 37.5,
+      "end": 45,
+      "purpose": "mirror reveal; shadow appears in reflection"
+    },
+    {
+      "id": 7,
+      "start": 45,
+      "end": 52.5,
+      "purpose": "mother denies calling him"
+    },
+    {
+      "id": 8,
+      "start": 52.5,
+      "end": 60,
+      "purpose": "final reveal and cliffhanger"
+    }
+  ],
+  "audio": {
+    "narration": "eSpeak Bengali local synthetic voice placeholder",
+    "sound_design": [
+      "rain ambience",
+      "room tone",
+      "three door taps",
+      "clock ticks",
+      "short clock chime"
+    ],
+    "music": "original generated low ambience; no third-party music asset"
+  },
+  "validation": {
+    "ffprobe_duration_seconds": 60,
+    "ffprobe_resolution": "1280x720",
+    "ffprobe_fps": "15/1",
+    "video_stream": "H.264",
+    "audio_stream": "AAC, 48000 Hz, 2 channels",
+    "full_decode_test": "passed",
+    "measured_audio_mean_db": -21.3,
+    "measured_audio_peak_db": -1.5
+  },
+  "limitations": [
+    "Concept animatic, not a finished professional episode.",
+    "Working artwork is 720x405 and is upscaled to 1280x720.",
+    "Motion is authored at 8 fps and output-converted to 15 fps by frame duplication.",
+    "eSpeak voice is synthetic and is not studio-natural.",
+    "Character acting is simple vector animation; full 2D rigging and Bengali viseme lip-sync remain future work."
+  ]
+}
