@@ -77,5 +77,6 @@ GitHub Actions should run tests and lightweight previews, not be treated as unli
 - Blender: https://www.blender.org/
 - Kdenlive: https://kdenlive.org/en/
 - Mithi v2 Flash: https://huggingface.co/Oomni/mithi-v2-flash
+- Audacity: https://www.audacityteam.org/faq/ — free, open-source audio recording and editing.
 
 Re-check model cards, software releases, and third-party asset licenses before a public release.
