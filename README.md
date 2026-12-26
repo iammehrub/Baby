@@ -15,6 +15,9 @@ The canonical project lives in this GitHub repository. Production code, scene ma
 8. Thumbnail & metadata — readable 16:9 thumbnail, title options, description and upload checklist.
 9. Quality control — manifest consistency, subtitle timing, codec/resolution/fps/duration, audio peaks, continuity and asset-license manifest.
 
+## Creator reference analysis
+See [docs/reference_analysis_free_workflow.md](docs/reference_analysis_free_workflow.md) for findings from Bengali story-animation channels, a transparent evidence boundary, and a zero-subscription toolchain. The analysis does not claim that every creator uses the same software.
+
 ## Research-backed upstream toolchain
 See docs/TOOLCHAIN_CATALOG.md and config/toolchain.json. The catalogue is a curated compatibility map, not a claim that every upstream app is installed or integrated. Blender + FFmpeg form the render spine; optional tools are selected by task and tested before promotion.
 
@@ -33,7 +36,7 @@ See docs/TOOLCHAIN_CATALOG.md and config/toolchain.json. The catalogue is a cura
 The episode QC tool can additionally validate final MP4 and SRT files using --manifest, --subtitles and --video arguments.
 
 ## Current validation boundary
-GitHub Actions smoke scene proves that the Blender → FFmpeg → MP4 path works. It does not prove finished character acting, Bengali TTS quality, Bengali lip-sync accuracy, a completed story, or professional episode quality. Those require a real pilot, frame-by-frame review and a human Bengali language pass.
+GitHub Actions smoke workflows are automated test targets. Check the latest run status and logs before claiming the Blender → FFmpeg → MP4 path passes. A successful technical smoke test would not prove finished character acting, Bengali TTS quality, Bengali lip-sync accuracy, a completed story, or professional episode quality. Those require a real pilot, frame-by-frame review and a human Bengali language pass.
 
 ## Free-resource and licensing rules
 - Free/open-source does not mean unlimited compute. GitHub Actions CPU runners are for tests, not unlimited GPU rendering or AI inference.
