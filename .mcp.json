@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openbone": {
+      "command": "npx",
+      "args": ["-y", "@openbone/mcp", "--project", "examples/character/baby_hero.obone"]
+    }
+  }
+}
